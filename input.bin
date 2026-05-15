@@ -1,0 +1,18 @@
+#include <fstream>
+#include <vector>
+
+int main() {
+    std::ofstream file("input.bin", std::ios::binary);
+
+    std::vector<int> data = {
+        5, 1, 9, 3, 7,
+        2, 8, 4, 6, 0
+    };
+
+    for (int value : data) {
+        file.write(
+            reinterpret_cast<char*>(&value),
+            sizeof(int)
+        );
+    }
+}
